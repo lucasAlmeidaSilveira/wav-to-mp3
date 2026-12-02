@@ -9,7 +9,25 @@ sem servidor, sem upload, sem internet. Os arquivos nunca saem da sua máquina.
 
 ![Janela do app com arquivos convertidos](docs/screenshot.png)
 
-## Instalar
+## Baixar
+
+**[⬇ Baixe a versão mais recente](https://github.com/lucasAlmeidaSilveira/wav-to-mp3/releases/latest)**
+(`Audio-para-MP3-x.y.z.dmg`). Funciona em Macs com Apple Silicon e Intel, macOS 14 ou mais novo
+(testado no macOS 26).
+
+1. Abra o `.dmg` e arraste o **Áudio para MP3** para a pasta **Aplicativos**.
+2. Na primeira vez, o macOS avisa que não pôde verificar o app. O app não passa pela
+   notarização da Apple (isso exige uma conta paga de desenvolvedor); o código está todo aqui
+   e você pode compilá-lo você mesmo (veja abaixo). Para liberar:
+   - **macOS 15 ou mais novo:** tente abrir o app, feche o aviso, vá em
+     **Ajustes do Sistema › Privacidade e Segurança**, role até o fim e clique em
+     **Abrir Mesmo Assim** ao lado do aviso sobre o Áudio para MP3. Confirme com a senha.
+   - **macOS 14:** clique no app com o botão direito, escolha **Abrir** e confirme.
+   - Ou, pelo Terminal: `xattr -dr com.apple.quarantine "/Applications/Áudio para MP3.app"`
+
+Só é preciso fazer isso uma vez.
+
+## Compilar e instalar pelo código
 
 Requisitos: macOS 14 ou mais novo e as ferramentas de linha de comando da Apple
 (`xcode-select --install`) ou o Xcode, com Swift 6.
@@ -19,8 +37,9 @@ Requisitos: macOS 14 ou mais novo e as ferramentas de linha de comando da Apple
 ./scripts/install.sh ~/Applications   # ou em outra pasta
 ```
 
-Só montar o `.app` sem instalar: `./scripts/build-app.sh` (sai em `build/Áudio para MP3.app`).
-O app é assinado ad-hoc, para uso local.
+Só montar o `.app` sem instalar: `./scripts/build-app.sh` (sai em `build/Áudio para MP3.app`;
+com `--universal`, Apple Silicon + Intel). Os arquivos de uma versão nova (DMG, ZIP e SHA-256
+em `dist/`) saem de `./scripts/release.sh`.
 
 ## Como usar
 
@@ -88,7 +107,7 @@ wav-to-mp3/
 │   └── AudioParaMP3/         ← o app SwiftUI
 ├── Tests/AudioConverterCoreTests/
 ├── Resources/                ← Info.plist e ícone
-├── scripts/                  ← build, instalação, testes, ícone
+├── scripts/                  ← build, instalação, release, testes, ícone
 └── web/index.html            ← a versão web original
 ```
 
@@ -118,4 +137,5 @@ o framework Testing sozinho.
 
 O LAME é distribuído sob a [LGPL](Sources/CLame/COPYING). Este app o compila a partir do
 código-fonte incluído no repositório, sem modificações (só o `config.h` é próprio, no lugar do
-`./configure`).
+`./configure`). O app distribuído leva a licença do LAME em `Contents/Resources`, e todo o
+código para recompilá-lo (inclusive com outra versão do LAME) está neste repositório.
